@@ -1,0 +1,58 @@
+@using TXTextControl.TXSheetControl.AspNetCore
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment HostEnvironment
+@{
+    ViewData["Title"] = "TX Sheet Control: First Steps";
+
+    var options = new TXSheetControlOptions
+    {
+        License = System.IO.File.ReadAllText(System.IO.Path.Combine(
+            HostEnvironment.ContentRootPath, "tx-sheet-control.license")),
+        Theme = "light",
+        Language = "en",
+        Locale = "en-US",
+        Rows = 100,
+        Columns = 20,
+        Areas = new TXSheetControlAreas
+        {
+            Ribbon = true,
+            FormulaBar = true,
+            SheetTabs = true,
+            StatusBar = true
+        },
+        Ribbon = new
+        {
+            layout = "compact",
+            displayMode = "expanded",
+            tabs = new Dictionary<string, object>
+            {
+                ["reporting"] = new { visible = false }
+            },
+            groups = new Dictionary<string, object>
+            {
+                ["home.clipboard"] = new { enabled = false }
+            },
+            buttons = new Dictionary<string, object>
+            {
+                ["home.font.italic"] = new { visible = false }
+            }
+        }
+    };
+}
+
+<h1>TX Sheet Control: First Steps</h1>
+<p>Load a workbook, import CSV data, and edit cells with the JavaScript API.</p>
+
+<div id="sheet-actions" class="d-flex flex-wrap gap-2 mb-3">
+    <button id="load-template" type="button" class="btn btn-primary" disabled
+            data-url="@Url.Content("~/documents/first-steps.xlsx")">Load sample XLSX</button>
+    <label class="btn btn-outline-primary mb-0">
+        Open local XLSX
+        <input id="open-workbook" type="file" accept=".xlsx" class="d-none" disabled />
+    </label>
+    <button id="load-csv" type="button" class="btn btn-outline-primary" disabled>Load CSV</button>
+    <button id="update-cells" type="button" class="btn btn-outline-primary" disabled>Update cells</button>
+</div>
+<p id="sheet-status" role="status" aria-live="polite">Starting editor...</p>
+
+<script src="~/js/first-steps.js" asp-append-version="true"></script>
+<tx-sheet-control id="spread" height="600" options="options" />
